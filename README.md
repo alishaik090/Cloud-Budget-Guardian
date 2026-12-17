@@ -109,8 +109,11 @@ npm --prefix client run build
 Or run everything from the repo root: `npm test` and `npm run build`. Current result: 27 tests passing (20 server, 7 client) and both builds succeed.
 
 ## 7. Screenshots and demo
+<img width="1600" height="588" alt="image" src="https://github.com/user-attachments/assets/11402c38-a273-4abf-afe4-aba5aafef977" />
+<img width="1600" height="598" alt="image" src="https://github.com/user-attachments/assets/c19c433a-8252-4753-887b-da6093e1b877" />
+<img width="1600" height="588" alt="image" src="https://github.com/user-attachments/assets/9beacdb3-d48c-4a8a-ac3d-0495e93c83e9" />
+<img width="1600" height="583" alt="image" src="https://github.com/user-attachments/assets/8f82fa2e-635a-46ee-ab74-b3684d4f6801" />
 
-Screenshots and a demo video are not included in this repository.
 
 ## 8. AI development experience
 
