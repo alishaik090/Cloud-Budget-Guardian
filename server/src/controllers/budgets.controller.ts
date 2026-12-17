@@ -10,8 +10,12 @@ function currentUserId(response: Parameters<RequestHandler>[1]): string {
 }
 
 async function updateSpend(ownerId: string, month: string, budgetLimit: number) {
-  const resources = await Resource.find({ createdBy: ownerId }).select("monthlyCost").lean();
-  const currentSpend = Math.round(resources.reduce((total, resource) => total + resource.monthlyCost, 0) * 100) / 100;
+  const resources = await Resource.find({ createdBy: ownerId }).select("monthlyCost costHistory").lean();
+  const currentMonth = new Date().toISOString().slice(0, 7);
+  const currentSpend = Math.round(resources.reduce((total, resource) => {
+    const historicalCost = resource.costHistory?.find((entry) => entry.month === month)?.amount;
+    return total + (historicalCost ?? (month === currentMonth ? resource.monthlyCost : 0));
+  }, 0) * 100) / 100;
   const snapshot = getBudgetSnapshot(budgetLimit, currentSpend);
   await ensureBudgetAlert(ownerId, month, snapshot.currentSpend, budgetLimit);
   return snapshot;
