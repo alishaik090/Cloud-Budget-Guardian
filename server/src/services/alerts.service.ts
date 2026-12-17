@@ -24,14 +24,14 @@ export async function ensureBudgetAlert(ownerId: string, month: string, currentS
 
 export async function resolveIdleResourceAlert(ownerId: string, resourceId: string): Promise<void> {
   await Alert.updateMany(
-    { createdBy: ownerId, resourceId, title: "Idle virtual machine detected", resolved: false },
+    { createdBy: ownerId, resourceId, title: "Idle resource detected", resolved: false },
     { $set: { resolved: true, resolvedAt: new Date() } },
   );
 }
 
 export async function ensureIdleResourceAlert(ownerId: string, resourceId: string, resourceName: string): Promise<void> {
   await Alert.findOneAndUpdate(
-    { createdBy: ownerId, resourceId, title: "Idle virtual machine detected", resolved: false },
+    { createdBy: ownerId, resourceId, title: "Idle resource detected", resolved: false },
     {
       $set: { severity: "Warning", message: `${resourceName} has had low utilization for more than seven days.` },
       $setOnInsert: { createdBy: ownerId, resourceId, resolved: false },

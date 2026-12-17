@@ -70,7 +70,7 @@ describe("mock fixtures", () => {
     expect(data.budgets[0].remainingBudget).toBeCloseTo(data.budgets[0].budgetLimit - data.budgets[0].currentSpend, 2);
     expect(data.budgets[0].month).toBe("2026-12");
     expect(data.budgets[0].currentSpend).toBe(data.resources.reduce((total, resource) => total + resource.monthlyCost, 0));
-    expect(data.recommendations.find((item) => item.title === "Stop idle compute resource")?.estimatedSavings).toBe(212.8);
+    expect(data.recommendations.find((item) => item.title === "Stop idle resource")?.estimatedSavings).toBe(212.8);
   });
 
   it("uses the supplied date for sample budget and cost-history periods", () => {

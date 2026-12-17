@@ -103,7 +103,7 @@ export function createMockData(ownerId: Types.ObjectId, asOf = new Date("2026-12
       resolvedAt: null,
     },
     {
-      title: "Idle virtual machine detected",
+      title: "Idle resource detected",
       severity: "Information" as const,
       message: "legacy-build-runner has had low utilization for more than seven days.",
       resourceId: resourceIds[2],
@@ -116,7 +116,7 @@ export function createMockData(ownerId: Types.ObjectId, asOf = new Date("2026-12
     {
       resourceId: resourceIds[2],
       createdBy: ownerId,
-      title: "Stop idle compute resource",
+      title: "Stop idle resource",
       recommendation: "Decommission or schedule legacy-build-runner; usage has remained below the idle thresholds.",
       estimatedSavings: 212.8,
       priority: "High" as const,
