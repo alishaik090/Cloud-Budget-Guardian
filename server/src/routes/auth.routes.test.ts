@@ -4,6 +4,7 @@ import request from "supertest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { app } from "../app.js";
 import { User } from "../models/user.model.js";
+import { authRateLimit } from "./auth.routes.js";
 
 const secret = "test-jwt-secret-with-at-least-thirty-two-characters";
 
@@ -55,5 +56,22 @@ describe("authentication routes", () => {
     expect(jwt.verify(response.body.data.token, secret)).toMatchObject({ role: "member" });
     expect(createdPasswordHash).not.toBe("StrongPass9");
     expect(await bcrypt.compare("StrongPass9", createdPasswordHash)).toBe(true);
+  });
+
+  it("limits login and registration to ten requests per fifteen minutes", async () => {
+    const key = "127.0.0.1";
+    await authRateLimit.resetKey(key);
+
+    try {
+      for (let attempt = 0; attempt < 10; attempt += 1) {
+        const response = await request(app).post("/api/auth/login").send({});
+        expect(response.status).toBe(400);
+      }
+
+      const response = await request(app).post("/api/auth/register").send({});
+      expect(response.status).toBe(429);
+    } finally {
+      await authRateLimit.resetKey(key);
+    }
   });
 });
